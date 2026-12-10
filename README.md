@@ -1,24 +1,52 @@
-# Kevin Cusnir | KevinPortfolio
+# Kevin Cusnir · Developer portfolio
 
-**Junior Full-Stack Developer · QA · Automation**
+**Junior full-stack developer · QA automation · Be’er Sheva, Israel**
 
-[Explore the live portfolio](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/) · [GitHub profile](https://github.com/LiriothTeltanion) · [CV](https://github.com/LiriothTeltanion/CV)
+[Explore in English](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/en/) · [Español](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/) · [עברית](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/he/) · [CV](https://github.com/LiriothTeltanion/CV)
 
-A blue-themed interactive portfolio presenting my development journey in English, Spanish and Hebrew. It combines a responsive project gallery, actual application media, interactive 3D, and accessible navigation.
+I started by repairing computers in Venezuela. Today I build multilingual applications in Israel and write tests for the places where their interfaces can mislead people.
 
-## Featured work
+[![English portfolio at desktop width. The Ivrit Sheli preview shows a Hebrew practice session alongside the project selector.](proof/en1366.png)](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/en/)
 
-- [IvritSheli](https://github.com/LiriothTeltanion/IvritSheli): Hebrew learning and adaptive practice.
-- [NovaMusicLab](https://github.com/LiriothTeltanion/NovaMusicLab): listening-history exploration and visualization.
-- [NovaFit](https://github.com/LiriothTeltanion/NovaFit): local-first wellness tracking.
-- [Fullstack2026](https://github.com/LiriothTeltanion/Fullstack2026): coursework, applications and engineering evidence.
+## Three things to try
 
-## Engineering focus
+| Project | Try it on the live site | What I check |
+| --- | --- | --- |
+| [Ivrit Sheli](https://github.com/LiriothTeltanion/IvritSheli) | Switch between Spanish and Hebrew, then open the language practice preview. | Direction and reading order stay coherent when scripts change. |
+| [NovaFit](https://github.com/LiriothTeltanion/NovaFit) | Choose NovaFit and inspect the overview. | The selected language loads the correct chart. In the app, an unrecorded day and a measured zero have different meanings. |
+| PassKey | Select the vault workspace on a phone. | Project switching loads the right image without making the page wider than the device. The preview uses sample data. |
 
-React, TypeScript, responsive UI, Three.js, internationalization, RTL, reduced-motion support, and reproducible quality checks. The live site is currently v16. This repository is being populated with the reviewed source snapshot and media; the live site remains the authoritative demo until that import is complete.
+<details>
+<summary><strong>Compare the Spanish and Hebrew mobile layouts</strong></summary>
 
-## About
+The navigation follows the reading direction. The embedded app keeps its own layout. These are captures of the v21 interface using demo data.
 
-Based in Be'er Sheva, Israel. I build and test applications while completing my full-stack training. My portfolio prioritizes honest demonstrations and maintainable work.
+<p>
+  <img src="proof/es393-novafit.png" width="43%" alt="Spanish mobile layout with the NovaFit chart selected and its tab focused.">
+  <img src="proof/he375-passkey.png" width="43%" alt="Right-to-left Hebrew layout with the PassKey workspace selected.">
+</p>
+
+[Open Spanish capture](proof/es393-novafit.png) · [Open Hebrew capture](proof/he375-passkey.png)
+</details>
+
+## Reproduce the browser checks
+
+This repository contains the screenshots and a black-box test of the public deployment. The application source is maintained separately. Test suite v1.0.0 was checked against portfolio v21 on 2026-12-10.
+
+With Node.js 22 or newer, npm, internet access and a Chromium-capable environment, run the following from the repository root.
+
+```sh
+npm ci
+npx playwright install chromium
+npm test
+```
+
+The Playwright script visits English at 1366 px, Spanish at 393 px and Hebrew at 375 px. For each page it checks the loading response, document language, text direction, four project choices and both project transitions. It waits for each image to decode, checks for horizontal overflow and reports uncaught page errors. It runs with reduced motion and blocks media playback and form submissions.
+
+The six transitions passed on the verification date. Changes to the live site can cause later runs to differ. Keyboard-only navigation, screen readers, visual fidelity and the 3D interaction still merit separate hands-on checks.
+
+## More work
+
+[Fullstack2026](https://github.com/LiriothTeltanion/Fullstack2026) covers my full-stack coursework and engineering exercises. [NovaMusicLab](https://github.com/LiriothTeltanion/NovaMusicLab) explores listening history through data visualization. [My GitHub profile](https://github.com/LiriothTeltanion) links to the rest of my work.
 
 Built with AI-assisted tooling, with human review and ongoing verification.
