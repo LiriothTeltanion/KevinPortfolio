@@ -1,0 +1,11 @@
+{
+  "name": "kevinportfolio-proof",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node tests/portfolio.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}
