@@ -57,3 +57,12 @@ The six transitions passed on the verification date. Changes to the live site ca
 [Fullstack2026](https://github.com/LiriothTeltanion/Fullstack2026) covers my full-stack coursework and engineering exercises. [NovaMusicLab](https://github.com/LiriothTeltanion/NovaMusicLab) explores listening history through data visualization. [My GitHub profile](https://github.com/LiriothTeltanion) links to the rest of my work.
 
 Built with AI-assisted tooling, with human review and ongoing verification.
+
+---
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LiriothTeltanion/LiriothTeltanion/bf431e9359c02235126bd863726f793f1b528e57/assets/brand/kc-lt-signature-v3b-on-dark.svg">
+    <img src="https://raw.githubusercontent.com/LiriothTeltanion/LiriothTeltanion/bf431e9359c02235126bd863726f793f1b528e57/assets/brand/kc-lt-signature-v3b-on-light.svg" width="160" alt="Kevin Cusnir / Lirioth Teltanion signature">
+  </picture>
+</div>
