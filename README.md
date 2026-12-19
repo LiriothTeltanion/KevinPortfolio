@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="./assets/readme/kevinportfolio-banner.svg">
-    <img src="./assets/readme/kevinportfolio-banner-animated.svg" width="100%" alt="Kevin Cusnir — Interactive 3D · demos · accessibility · QA evidence">
+    <img src="./assets/readme/kevinportfolio-banner-animated.svg" width="100%" alt="Kevin Cusnir banner: a copper circuit trace leading into a browser window with Ivrit Sheli, NovaFit and PassKey tabs and checked English, Spanish and Hebrew right-to-left screenshots">
   </picture>
 </p>
 
