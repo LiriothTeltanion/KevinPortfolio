@@ -56,7 +56,7 @@ The six transitions passed on the verification date. Changes to the live site ca
 
 [Fullstack2026](https://github.com/LiriothTeltanion/Fullstack2026) covers my full-stack coursework and engineering exercises. [NovaMusicLab](https://github.com/LiriothTeltanion/NovaMusicLab) explores listening history through data visualization. [My GitHub profile](https://github.com/LiriothTeltanion) links to the rest of my work.
 
-Built with AI-assisted tooling, with human review and ongoing verification.
+Built with AI-assisted tooling; I reviewed, tested and can explain every change.
 
 ---
 
