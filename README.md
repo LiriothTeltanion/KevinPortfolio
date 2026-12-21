@@ -13,7 +13,25 @@
 
 I started by repairing computers in Venezuela. Today I build multilingual applications in Israel and write tests for the places where their interfaces can mislead people.
 
+[![English portfolio with the Ivrit Sheli preview, a project switcher and the short reel](proof/2026-12-21/en-desktop.jpg)](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/en/)
+
+<details>
+<summary><strong>See the layout switch sides in Hebrew and stack on a phone</strong></summary>
+
+<p>
+  <a href="proof/2026-12-21/he-desktop.jpg"><img src="proof/2026-12-21/he-desktop.jpg" width="74%" alt="Hebrew desktop view with the introduction on the right and the preview on the left"></a>
+  <a href="proof/2026-12-21/es-mobile.jpg"><img src="proof/2026-12-21/es-mobile.jpg" width="22%" alt="Spanish mobile view with the reel and project tabs below the introduction"></a>
+</p>
+
+All three views were captured from the live site on 21 December 2026. Open either image at full size to compare the reading order and navigation.
+</details>
+
+<details>
+<summary>Earlier English desktop layout · v21</summary>
+
 [![English portfolio at desktop width. The Ivrit Sheli preview shows a Hebrew practice session alongside the project selector.](proof/en1366.png)](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/en/)
+
+</details>
 
 ## Three things to try
 
