@@ -13,6 +13,39 @@
 
 I started by repairing computers in Venezuela. Today I build multilingual applications in Israel and write tests for the places where their interfaces can mislead people.
 
+## One lesson, three languages
+
+On the portfolio, choose **Ivrit Sheli** and follow the lesson link. The lesson opens with 12 illustrated Hebrew words and instructions in the language you selected. The adjacent source link goes to the [Ivrit Sheli repository](https://github.com/LiriothTeltanion/IvritSheli).
+
+[![English portfolio showing the Ivrit Sheli case study and the links to its lesson and source code](proof/2026-12-21/lesson-en-desktop.jpg)](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/en/)
+
+| Portfolio | Open the illustrated lesson directly |
+| --- | --- |
+| [English](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/en/) | [At home and at work](https://ivrit-sheli.onrender.com/?collection=illustrated&volume=3&lang=en) |
+| [Español](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/) | [En casa y en el trabajo](https://ivrit-sheli.onrender.com/?collection=illustrated&volume=3&lang=es) |
+| [עברית](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/he/) | [בבית ובעבודה](https://ivrit-sheli.onrender.com/?collection=illustrated&volume=3&lang=he) |
+
+<details>
+<summary><strong>Compare Spanish on desktop with Hebrew on a phone</strong></summary>
+
+<p>
+  <a href="proof/2026-12-21/lesson-es-desktop.jpg"><img src="proof/2026-12-21/lesson-es-desktop.jpg" width="75%" alt="Spanish project summary and Ivrit Sheli lesson on the portfolio"></a>
+  <a href="proof/2026-12-21/lesson-he-mobile.jpg"><img src="proof/2026-12-21/lesson-he-mobile.jpg" width="21%" alt="Hebrew mobile portfolio with right-to-left navigation"></a>
+</p>
+
+Captured from the public portfolio on 21 December 2026 with reduced motion. Select either image to inspect it at full size.
+
+</details>
+
+### Six islands by keyboard
+
+Open the [3D tour in English](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/media/islands/tour.html?lang=en), [Spanish](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/media/islands/tour.html?lang=es) or [Hebrew](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/media/islands/tour.html?lang=he). Press **1–6** to select a topic. Loading the tour separately keeps its 3D scene out of the initial portfolio view.
+
+[![The Hebrew island tour with the third topic selected using the keyboard](proof/2026-12-21/islands-he.jpg)](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/media/islands/tour.html?lang=he)
+
+<details>
+<summary>Earlier portfolio views from 21 December 2026</summary>
+
 [![English portfolio with the Ivrit Sheli preview, a project switcher and the short reel](proof/2026-12-21/en-desktop.jpg)](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/en/)
 
 <details>
@@ -24,6 +57,8 @@ I started by repairing computers in Venezuela. Today I build multilingual applic
 </p>
 
 All three views were captured from the live site on 21 December 2026. Open either image at full size to compare the reading order and navigation.
+</details>
+
 </details>
 
 <details>
@@ -69,6 +104,24 @@ npm test
 The Playwright script visits English at 1366 px, Spanish at 393 px and Hebrew at 375 px. For each page it checks the loading response, document language, text direction, four project choices and both project transitions. It waits for each image to decode, checks for horizontal overflow and reports uncaught page errors. It runs with reduced motion and blocks media playback and form submissions.
 
 The six transitions passed on the verification date. Changes to the live site can cause later runs to differ. Keyboard-only navigation, screen readers, visual fidelity and the 3D interaction still merit separate hands-on checks.
+
+### What the current check protects
+
+On 21 December 2026, these checks passed against the local preview and the public site (v30).
+
+A working download can still contain an outdated résumé. The test reads the English, Spanish, Hebrew and Spanish support PDFs and compares their SHA-256 digests with [the approved files](https://github.com/LiriothTeltanion/CV/tree/b0f8e8d2476e43be9e42e60935f5bfebbcc5bcc8/applications/pdf). The support document remains in Spanish on all three pages.
+
+For each language, the test also checks the visible lesson and repository links. It checks the exact host, volume, collection and language in the lesson URL without depending on the lesson server or GitHub being available during the run.
+
+The tour check opens the matching language, verifies reading direction and selects all six chapters by keyboard. It verifies that one chapter is active at a time and each has a different heading. It does not measure graphics performance.
+
+When a résumé changes, review the approved public PDF first. Update only its entry in [the digest list](tests/cv-sha256.json) and link the reviewed revision in the change description.
+
+To check a separate portfolio preview already running at **http://localhost:3000**, use the optional local target.
+
+~~~sh
+npm test -- --local
+~~~
 
 ## More work
 
