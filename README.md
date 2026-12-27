@@ -9,6 +9,15 @@
 
 **Junior full-stack developer · QA automation · Be’er Sheva, Israel**
 
+[![Live](https://img.shields.io/badge/live-open%20the%20portfolio-0e7490?logo=googlechrome&logoColor=white)](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/en/)
+[![Repository size](https://img.shields.io/github/repo-size/LiriothTeltanion/KevinPortfolio?label=repo%20size&logo=github&color=7c3aed)](https://github.com/LiriothTeltanion/KevinPortfolio)
+[![Last commit](https://img.shields.io/github/last-commit/LiriothTeltanion/KevinPortfolio?logo=git&logoColor=white&color=ea580c)](https://github.com/LiriothTeltanion/KevinPortfolio/commits/main)
+
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white)
+![Languages](https://img.shields.io/badge/languages-EN%20%C2%B7%20ES%20%C2%B7%20HE-be185d?logo=googletranslate&logoColor=white)
+
 [Explore in English](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/en/) · [Español](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/) · [עברית](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/he/) · [CV](https://github.com/LiriothTeltanion/CV)
 
 I started by repairing computers in Venezuela. Today I build multilingual applications in Israel and write tests for the places where their interfaces can mislead people.
@@ -101,6 +110,16 @@ The navigation follows the reading direction. The embedded app keeps its own lay
 </details>
 
 ## Reproduce the browser checks
+
+```mermaid
+flowchart LR
+  T["npm test"] --> S["Public site<br/>English · Spanish · Hebrew"]
+  S --> A["Reading direction<br/>and page width"]
+  S --> B["Project images"]
+  S --> C["CV files against<br/>approved digests"]
+  S --> D["Lesson and<br/>repository links"]
+  S --> E["3D tour<br/>by keyboard"]
+```
 
 This repository contains the screenshots and a black-box test of the public deployment. The application source is maintained separately. Test suite v1.0.0 was checked against portfolio v21 on 2026-12-10.
 
