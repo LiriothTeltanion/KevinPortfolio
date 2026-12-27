@@ -33,6 +33,17 @@ I started by repairing computers in Venezuela. Today I build multilingual applic
 | **Checks** | One command visits the public site in three languages. It checks text direction, project images, CV downloads, lesson links and the 3D tour. |
 | **Limits** | The site source is maintained separately. The checks run by hand, not in GitHub Actions. |
 
+## See it in action
+
+<a href="https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/en/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="proof/2026-12-27/portfolio-demo-still.jpg">
+    <img src="proof/2026-12-27/portfolio-demo.gif" width="100%" alt="Short tour of the English portfolio: the opening screen, the selected projects, the desktop software and the experience section">
+  </picture>
+</a>
+
+Recorded on the live site on 27 December 2026.
+
 ## One lesson, three languages
 
 On the portfolio, choose **Ivrit Sheli** and follow the lesson link. The lesson opens with 12 illustrated Hebrew words and instructions in the language you selected. The adjacent source link goes to the [Ivrit Sheli repository](https://github.com/LiriothTeltanion/IvritSheli).
