@@ -9,9 +9,29 @@
 
 **Junior full-stack developer · QA automation · Be’er Sheva, Israel**
 
+[![Live](https://img.shields.io/badge/live-open%20the%20portfolio-0e7490?logo=googlechrome&logoColor=white)](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/en/)
+[![Repository size](https://img.shields.io/github/repo-size/LiriothTeltanion/KevinPortfolio?label=repo%20size&logo=github&color=7c3aed)](https://github.com/LiriothTeltanion/KevinPortfolio)
+[![Last commit](https://img.shields.io/github/last-commit/LiriothTeltanion/KevinPortfolio?logo=git&logoColor=white&color=ea580c)](https://github.com/LiriothTeltanion/KevinPortfolio/commits/main)
+
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white)
+![Languages](https://img.shields.io/badge/languages-EN%20%C2%B7%20ES%20%C2%B7%20HE-be185d?logo=googletranslate&logoColor=white)
+
 [Explore in English](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/en/) · [Español](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/) · [עברית](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/he/) · [CV](https://github.com/LiriothTeltanion/CV)
 
 I started by repairing computers in Venezuela. Today I build multilingual applications in Israel and write tests for the places where their interfaces can mislead people.
+
+## At a glance
+
+| | |
+|---|---|
+| **What it is** | My portfolio site in English, Spanish and Hebrew, with project demos, CVs and a 3D tour. This repository holds its captures and browser checks. |
+| **Try it** | [Open the portfolio](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/en/) · [3D tour](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/media/islands/tour.html?lang=en) |
+| **My part** | Concept, content in three languages and the checks in this repository. I built the site with AI-assisted tooling. |
+| **Built with** | React, TypeScript and Three.js for the site. Playwright for the checks. |
+| **Checks** | One command visits the public site in three languages. It checks text direction, project images, CV downloads, lesson links and the 3D tour. |
+| **Limits** | The site source is maintained separately. The checks run by hand, not in GitHub Actions. |
 
 ## One lesson, three languages
 
@@ -91,6 +111,16 @@ The navigation follows the reading direction. The embedded app keeps its own lay
 
 ## Reproduce the browser checks
 
+```mermaid
+flowchart LR
+  T["npm test"] --> S["Public site<br/>English · Spanish · Hebrew"]
+  S --> A["Reading direction<br/>and page width"]
+  S --> B["Project images"]
+  S --> C["CV files against<br/>approved digests"]
+  S --> D["Lesson and<br/>repository links"]
+  S --> E["3D tour<br/>by keyboard"]
+```
+
 This repository contains the screenshots and a black-box test of the public deployment. The application source is maintained separately. Test suite v1.0.0 was checked against portfolio v21 on 2026-12-10.
 
 With Node.js 22 or newer, npm, internet access and a Chromium-capable environment, run the following from the repository root.
@@ -122,6 +152,12 @@ To check a separate portfolio preview already running at **http://localhost:3000
 ~~~sh
 npm test -- --local
 ~~~
+
+## What I learned
+
+- A download can work and still contain an old CV. The test compares each PDF with the approved file.
+- Hebrew support needs more than translated text. The test also checks the reading direction and looks for horizontal overflow.
+- A test should not depend on another server being awake. The lesson links are checked by address, language and collection.
 
 ## More work
 
