@@ -13,6 +13,17 @@
 
 I started by repairing computers in Venezuela. Today I build multilingual applications in Israel and write tests for the places where their interfaces can mislead people.
 
+## At a glance
+
+| | |
+|---|---|
+| **What it is** | My portfolio site in English, Spanish and Hebrew, with project demos, CVs and a 3D tour. This repository holds its captures and browser checks. |
+| **Try it** | [Open the portfolio](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/en/) · [3D tour](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/media/islands/tour.html?lang=en) |
+| **My part** | Concept, content in three languages and the checks in this repository. I built the site with AI-assisted tooling. |
+| **Built with** | React, TypeScript and Three.js for the site. Playwright for the checks. |
+| **Checks** | One command visits the public site in three languages. It checks text direction, project images, CV downloads, lesson links and the 3D tour. |
+| **Limits** | The site source is maintained separately. The checks run by hand, not in GitHub Actions. |
+
 ## One lesson, three languages
 
 On the portfolio, choose **Ivrit Sheli** and follow the lesson link. The lesson opens with 12 illustrated Hebrew words and instructions in the language you selected. The adjacent source link goes to the [Ivrit Sheli repository](https://github.com/LiriothTeltanion/IvritSheli).
@@ -122,6 +133,12 @@ To check a separate portfolio preview already running at **http://localhost:3000
 ~~~sh
 npm test -- --local
 ~~~
+
+## What I learned
+
+- A download can work and still contain an old CV. The test compares each PDF with the approved file.
+- Hebrew support needs more than translated text. The test also checks the reading direction and looks for horizontal overflow.
+- A test should not depend on another server being awake. The lesson links are checked by address, language and collection.
 
 ## More work
 
