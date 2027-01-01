@@ -3,16 +3,77 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
 const pdfHashes = require('./cv-sha256.json');
 
+const publicOrigin = 'https://kevin-cv-online-20260710.kevincusnir.chatgpt.site';
 const origin = process.argv.includes('--local')
   ? 'http://localhost:3000'
-  : 'https://kevin-cv-online-20260710.kevincusnir.chatgpt.site';
+  : publicOrigin;
+// The portfolio defaults to Spanish, while the shared directory defaults to English.
+const directories = { en: '/links/', es: '/es/links/', he: '/he/links/' };
+const linktree = 'https://linktr.ee/kevincusnir';
 const cases = [
   ['en', '/en/', 1366, 'ltr'],
   ['es', '/', 393, 'ltr'],
   ['he', '/he/', 375, 'rtl'],
 ];
+
+function verifyReadme() {
+  const readme = readFileSync(join(__dirname, '..', 'README.md'), 'utf8');
+  const links = [...readme.matchAll(/\[([^\]\n]+)\]\((https:\/\/[^)\s]+)\)/g)];
+  for (const url of [linktree, ...Object.values(directories).map(path => publicOrigin + path)]) {
+    assert.ok(links.some(([, label, href]) => label.trim() && href === url), 'Missing README link to ' + url);
+  }
+}
+
+// A site can return 200 for an unknown URL by rendering its home page.
+// Check the final route and actual repository links, without calling GitHub.
+async function verifyDirectory(page, locale, direction) {
+  const path = directories[locale];
+  const link = page.locator('a[href="' + path + '"], a[href="' + path.slice(0, -1) + '"]')
+    .filter({ visible: true }).first();
+  await link.waitFor({ state: 'visible', timeout: 10000 });
+  assert.ok((await link.innerText()).trim(), 'The directory needs a visible label');
+  const socialLink = 'a[href="' + linktree + '"]:visible';
+  assert.ok(await page.locator(socialLink).count(), 'Missing Linktree link on the portfolio');
+  const directory = await page.context().browser().newPage({
+    viewport: page.viewportSize(),
+    locale,
+    reducedMotion: 'reduce',
+  });
+  const errors = [];
+  directory.on('pageerror', error => errors.push(error.message));
+  await directory.route('**/*', route => {
+    const request = route.request();
+    return new URL(request.url()).origin === origin && request.method() === 'GET'
+      ? route.continue()
+      : route.abort();
+  });
+  try {
+    const response = await directory.goto(await link.evaluate(a => a.href), { waitUntil: 'domcontentloaded' });
+    assert.equal(response.status(), 200);
+    assert.equal(directory.url().replace(/\/$/, ''), origin + path.slice(0, -1));
+    assert.equal((await directory.locator('html').getAttribute('lang')).split('-')[0], locale);
+    assert.equal(await directory.locator('body').evaluate(el => getComputedStyle(el).direction), direction);
+    const repoLinks = directory.locator('a[href^="https://github.com/LiriothTeltanion/"]').filter({ visible: true });
+    await repoLinks.first().waitFor({ timeout: 10000 });
+    assert.ok(await directory.locator(socialLink).count(), 'Missing Linktree link in the project directory');
+    const urls = await repoLinks.evaluateAll(links => links.map(a => a.href.replace(/\/$/, '')));
+    const repos = [...new Set(urls)].sort();
+    for (const name of ['KevinPortfolio', 'CV', 'IvritSheli']) {
+      assert.ok(repos.includes('https://github.com/LiriothTeltanion/' + name), 'Missing repository ' + name);
+    }
+    assert.ok(await directory.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+      'The project directory overflows horizontally in ' + locale);
+    assert.deepEqual(errors, []);
+    console.log('PASS', locale, path, repos.length, 'distinct repository links');
+    return repos;
+  } finally {
+    await directory.close();
+  }
+}
 
 // Check the actual anchor destinations. Third-party pages do not need to load
 // for the portfolio to prove that it passes the chosen language through.
@@ -157,16 +218,23 @@ async function verifyPage(browser, [locale, path, width, direction], checked) {
       console.log('PASS', locale, direction, width, project, src);
     }
     assert.deepEqual(errors, []);
+    return await verifyDirectory(page, locale, direction);
   } finally {
     await page.close();
   }
 }
 
 async function main() {
+  verifyReadme();
   const browser = await chromium.launch({ headless: true, args: ['--mute-audio'] });
   try {
     const checked = new Set();
-    for (const row of cases) await verifyPage(browser, row, checked);
+    let repositories;
+    for (const row of cases) {
+      const actual = await verifyPage(browser, row, checked);
+      repositories ??= actual;
+      assert.deepEqual(actual, repositories, 'All languages should list the same repositories');
+    }
     assert.equal(checked.size, 4);
     assert.deepEqual([...checked].sort(), Object.keys(pdfHashes).sort());
   } finally {

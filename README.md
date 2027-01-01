@@ -18,7 +18,9 @@
 ![Three.js](https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white)
 ![Languages](https://img.shields.io/badge/languages-EN%20%C2%B7%20ES%20%C2%B7%20HE-be185d?logo=googletranslate&logoColor=white)
 
-[Explore in English](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/en/) · [Español](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/) · [עברית](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/he/) · [CV](https://github.com/LiriothTeltanion/CV)
+[English](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/en/) · [Español](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/) · [עברית](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/he/) · [CV](https://github.com/LiriothTeltanion/CV) · [Linktree](https://linktr.ee/kevincusnir)
+
+**[All projects](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/links/) · [Proyectos](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/es/links/) · [כל הפרויקטים](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/he/links/)**
 
 I started by repairing computers in Venezuela. Today I build multilingual applications in Israel and write tests for the places where their interfaces can mislead people.
 
@@ -30,8 +32,8 @@ I started by repairing computers in Venezuela. Today I build multilingual applic
 | **Try it** | [Open the portfolio](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/en/) · [3D tour](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/media/islands/tour.html?lang=en) |
 | **My part** | Concept, content in three languages and the checks in this repository. I built the site with AI-assisted tooling. |
 | **Built with** | React, TypeScript and Three.js for the site. Playwright for the checks. |
-| **Checks** | One command visits the public site in three languages. It checks text direction, project images, CV downloads, lesson links and the 3D tour. |
-| **Limits** | The site source is maintained separately. The checks run by hand, not in GitHub Actions. |
+| **Checks** | One command visits the public site in three languages. It checks the project directory, text direction, project images, CV downloads, lesson links and the 3D tour. |
+| **Scope** | The site source is maintained separately. GitHub Actions runs the same public checks as the local command. |
 
 ## See it in action
 
@@ -130,6 +132,7 @@ flowchart LR
   S --> C["CV files against<br/>approved digests"]
   S --> D["Lesson and<br/>repository links"]
   S --> E["3D tour<br/>by keyboard"]
+  S --> F["Project directory<br/>and repository links"]
 ```
 
 This repository contains the screenshots and a black-box test of the public deployment. The application source is maintained separately. Test suite v1.0.0 was checked against portfolio v21 on 2026-12-10.
@@ -155,6 +158,8 @@ A working download can still contain an outdated résumé. The test reads the En
 For each language, the test also checks the visible lesson and repository links. It checks the exact host, volume, collection and language in the lesson URL without depending on the lesson server or GitHub being available during the run.
 
 The tour check opens the matching language, verifies reading direction and selects all six chapters by keyboard. It verifies that one chapter is active at a time and each has a different heading. It does not measure graphics performance.
+
+The project directory check follows each language's link and verifies the destination, reading direction and visible GitHub repository links. It checks Linktree by address so a third-party outage cannot block the test.
 
 When a résumé changes, review the approved public PDF first. Update only its entry in [the digest list](tests/cv-sha256.json) and link the reviewed revision in the change description.
 
