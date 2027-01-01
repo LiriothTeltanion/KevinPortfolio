@@ -9,7 +9,7 @@
 
 **Junior full-stack developer · QA automation · Be’er Sheva, Israel**
 
-[![Live](https://img.shields.io/badge/live-open%20the%20portfolio-0e7490?logo=googlechrome&logoColor=white)](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/en/)
+[![Live](https://img.shields.io/badge/live-open%20the%20portfolio-0e7490?logo=googlechrome&logoColor=white)](https://kevincusnir.com/en/)
 [![Repository size](https://img.shields.io/github/repo-size/LiriothTeltanion/KevinPortfolio?label=repo%20size&logo=github&color=7c3aed)](https://github.com/LiriothTeltanion/KevinPortfolio)
 [![Last commit](https://img.shields.io/github/last-commit/LiriothTeltanion/KevinPortfolio?logo=git&logoColor=white&color=ea580c)](https://github.com/LiriothTeltanion/KevinPortfolio/commits/main)
 
@@ -18,9 +18,9 @@
 ![Three.js](https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white)
 ![Languages](https://img.shields.io/badge/languages-EN%20%C2%B7%20ES%20%C2%B7%20HE-be185d?logo=googletranslate&logoColor=white)
 
-[English](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/en/) · [Español](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/) · [עברית](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/he/) · [CV](https://github.com/LiriothTeltanion/CV) · [Linktree](https://linktr.ee/kevincusnir)
+[English](https://kevincusnir.com/en/) · [Español](https://kevincusnir.com/) · [עברית](https://kevincusnir.com/he/) · [CV](https://github.com/LiriothTeltanion/CV) · [Linktree](https://linktr.ee/kevincusnir)
 
-**[All projects](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/links/) · [Proyectos](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/es/links/) · [כל הפרויקטים](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/he/links/)**
+**[All projects](https://kevincusnir.com/links/) · [Proyectos](https://kevincusnir.com/es/links/) · [כל הפרויקטים](https://kevincusnir.com/he/links/)**
 
 I started by repairing computers in Venezuela. Today I build multilingual applications in Israel and write tests for the places where their interfaces can mislead people.
 
@@ -29,7 +29,7 @@ I started by repairing computers in Venezuela. Today I build multilingual applic
 | | |
 |---|---|
 | **What it is** | My portfolio site in English, Spanish and Hebrew, with project demos, CVs and a 3D tour. This repository holds its captures and browser checks. |
-| **Try it** | [Open the portfolio](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/en/) · [3D tour](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/media/islands/tour.html?lang=en) |
+| **Try it** | [Open the portfolio](https://kevincusnir.com/en/) · [3D tour](https://kevincusnir.com/media/islands/tour.html?lang=en) · [Fullstack2026](https://kevincusnir.com/fullstack2026) · [Interactive demos](https://kevincusnir.com/fullstack2026/demos) |
 | **My part** | Concept, content in three languages and the checks in this repository. I built the site with AI-assisted tooling. |
 | **Built with** | React, TypeScript and Three.js for the site. Playwright for the checks. |
 | **Checks** | One command visits the public site in three languages. It checks the project directory, text direction, project images, CV downloads, lesson links and the 3D tour. |
@@ -37,7 +37,7 @@ I started by repairing computers in Venezuela. Today I build multilingual applic
 
 ## See it in action
 
-<a href="https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/en/">
+<a href="https://kevincusnir.com/en/">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="proof/2026-12-27/portfolio-demo-still.jpg">
     <img src="proof/2026-12-27/portfolio-demo.gif" width="100%" alt="Short tour of the English portfolio: the opening screen, the selected projects, the desktop software and the experience section">
@@ -50,13 +50,13 @@ Recorded on the live site on 27 December 2026.
 
 On the portfolio, choose **Ivrit Sheli** and follow the lesson link. The lesson opens with 12 illustrated Hebrew words and instructions in the language you selected. The adjacent source link goes to the [Ivrit Sheli repository](https://github.com/LiriothTeltanion/IvritSheli).
 
-[![English portfolio showing the Ivrit Sheli case study and the links to its lesson and source code](proof/2026-12-21/lesson-en-desktop.jpg)](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/en/)
+[![English portfolio showing the Ivrit Sheli case study and the links to its lesson and source code](proof/2026-12-21/lesson-en-desktop.jpg)](https://kevincusnir.com/en/)
 
 | Portfolio | Open the illustrated lesson directly |
 | --- | --- |
-| [English](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/en/) | [At home and at work](https://ivrit-sheli.onrender.com/?collection=illustrated&volume=3&lang=en) |
-| [Español](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/) | [En casa y en el trabajo](https://ivrit-sheli.onrender.com/?collection=illustrated&volume=3&lang=es) |
-| [עברית](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/he/) | [בבית ובעבודה](https://ivrit-sheli.onrender.com/?collection=illustrated&volume=3&lang=he) |
+| [English](https://kevincusnir.com/en/) | [At home and at work](https://ivrit-sheli.onrender.com/?collection=illustrated&volume=3&lang=en) |
+| [Español](https://kevincusnir.com/) | [En casa y en el trabajo](https://ivrit-sheli.onrender.com/?collection=illustrated&volume=3&lang=es) |
+| [עברית](https://kevincusnir.com/he/) | [בבית ובעבודה](https://ivrit-sheli.onrender.com/?collection=illustrated&volume=3&lang=he) |
 
 <details>
 <summary><strong>Compare Spanish on desktop with Hebrew on a phone</strong></summary>
@@ -72,14 +72,14 @@ Captured from the public portfolio on 21 December 2026 with reduced motion. Sele
 
 ### Six islands by keyboard
 
-Open the [3D tour in English](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/media/islands/tour.html?lang=en), [Spanish](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/media/islands/tour.html?lang=es) or [Hebrew](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/media/islands/tour.html?lang=he). Press **1–6** to select a topic. Loading the tour separately keeps its 3D scene out of the initial portfolio view.
+Open the [3D tour in English](https://kevincusnir.com/media/islands/tour.html?lang=en), [Spanish](https://kevincusnir.com/media/islands/tour.html?lang=es) or [Hebrew](https://kevincusnir.com/media/islands/tour.html?lang=he). Press **1–6** to select a topic. Loading the tour separately keeps its 3D scene out of the initial portfolio view.
 
-[![The Hebrew island tour with the third topic selected using the keyboard](proof/2026-12-21/islands-he.jpg)](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/media/islands/tour.html?lang=he)
+[![The Hebrew island tour with the third topic selected using the keyboard](proof/2026-12-21/islands-he.jpg)](https://kevincusnir.com/media/islands/tour.html?lang=he)
 
 <details>
 <summary>Earlier portfolio views from 21 December 2026</summary>
 
-[![English portfolio with the Ivrit Sheli preview, a project switcher and the short reel](proof/2026-12-21/en-desktop.jpg)](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/en/)
+[![English portfolio with the Ivrit Sheli preview, a project switcher and the short reel](proof/2026-12-21/en-desktop.jpg)](https://kevincusnir.com/en/)
 
 <details>
 <summary><strong>See the layout switch sides in Hebrew and stack on a phone</strong></summary>
@@ -97,7 +97,7 @@ All three views were captured from the live site on 21 December 2026. Open eithe
 <details>
 <summary>Earlier English desktop layout · v21</summary>
 
-[![English portfolio at desktop width. The Ivrit Sheli preview shows a Hebrew practice session alongside the project selector.](proof/en1366.png)](https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/en/)
+[![English portfolio at desktop width. The Ivrit Sheli preview shows a Hebrew practice session alongside the project selector.](proof/en1366.png)](https://kevincusnir.com/en/)
 
 </details>
 

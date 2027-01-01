@@ -7,7 +7,7 @@ const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const pdfHashes = require('./cv-sha256.json');
 
-const publicOrigin = 'https://kevin-cv-online-20260710.kevincusnir.chatgpt.site';
+const publicOrigin = 'https://kevincusnir.com';
 const origin = process.argv.includes('--local')
   ? 'http://localhost:3000'
   : publicOrigin;
@@ -23,7 +23,8 @@ const cases = [
 function verifyReadme() {
   const readme = readFileSync(join(__dirname, '..', 'README.md'), 'utf8');
   const links = [...readme.matchAll(/\[([^\]\n]+)\]\((https:\/\/[^)\s]+)\)/g)];
-  for (const url of [linktree, ...Object.values(directories).map(path => publicOrigin + path)]) {
+  const course = publicOrigin + '/fullstack2026';
+  for (const url of [linktree, course, course + '/demos', ...Object.values(directories).map(path => publicOrigin + path)]) {
     assert.ok(links.some(([, label, href]) => label.trim() && href === url), 'Missing README link to ' + url);
   }
 }
