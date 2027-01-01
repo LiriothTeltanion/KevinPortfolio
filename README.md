@@ -36,7 +36,7 @@ I build multilingual apps and test them in the browser. Start with an illustrate
 | | |
 |---|---|
 | **What it is** | My portfolio site in English, Spanish and Hebrew, with project demos, CVs and a 3D tour. This repository holds its captures and browser checks. |
-| **Try it** | [Open the portfolio](https://kevincusnir.com/en/) · [3D tour](https://kevincusnir.com/media/islands/tour.html?lang=en) · [Fullstack2026](https://kevincusnir.com/fullstack2026) · [Interactive demos](https://kevincusnir.com/fullstack2026/demos) |
+| **Try it** | [Open the portfolio](https://kevincusnir.com/en/) · [3D tour](https://kevincusnir.com/media/islands/tour.html?lang=en) · [Fullstack2026](https://kevincusnir.com/fullstack2026) · [Interactive demos](https://kevincusnir.com/fullstack2026) / [Browse source files](https://kevincusnir.com/fullstack2026/demos) |
 | **My part** | Concept, content in three languages and the checks in this repository. I built the site with AI-assisted tooling. |
 | **Built with** | React, TypeScript and Three.js for the site. Playwright for the checks. |
 | **Checks** | One command visits the public site in three languages. It checks the project directory, text direction, project images, CV downloads, lesson links and the 3D tour. |
@@ -120,7 +120,7 @@ An earlier build from the same day. The layout switches sides in Hebrew and stac
 
 ### Twelve project cards
 
-The [catalogue](https://kevincusnir.com/#proyectos) groups ten projects with public source and two local tools. Each card has its own walkthrough. The [Fullstack2026 course](https://kevincusnir.com/fullstack2026) has a dedicated study section with [interactive demos](https://kevincusnir.com/fullstack2026/demos).
+The [catalogue](https://kevincusnir.com/#proyectos) groups ten projects with public source and two local tools. Each card has its own walkthrough. The [Fullstack2026 course](https://kevincusnir.com/fullstack2026) has a dedicated study section with [interactive demos](https://kevincusnir.com/fullstack2026).
 
 | Area | Source |
 | --- | --- |

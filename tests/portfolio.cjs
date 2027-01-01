@@ -43,6 +43,9 @@ function verifyReadme() {
   const readme = readFileSync(join(__dirname, '..', 'README.md'), 'utf8');
   const links = [...readme.matchAll(/\[([^\]\n]+)\]\((https:\/\/[^)\s]+)\)/g)];
   const course = publicOrigin + '/fullstack2026';
+  const demos = links.filter(([, label]) => label.toLowerCase() === 'interactive demos');
+  assert.equal(demos.length, 2);
+  for (const [, , href] of demos) assert.equal(href, course);
   const pages = [...cases.map(([, path]) => path), ...Object.values(directories)];
   const expected = [
     linktree, course, course + '/demos', ...pages.map(path => publicOrigin + path),
