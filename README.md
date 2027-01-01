@@ -1,183 +1,111 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/readme/kevinportfolio-banner.svg">
-    <img src="./assets/readme/kevinportfolio-banner-animated.svg" width="100%" alt="Kevin Cusnir banner: a copper circuit trace leading into a browser window with Ivrit Sheli, NovaFit and PassKey tabs and checked English, Spanish and Hebrew right-to-left screenshots">
-  </picture>
-</p>
-
 # Kevin Cusnir · Developer portfolio
 
-**Junior full-stack developer · QA automation · Be’er Sheva, Israel**
+**[Open the portfolio](https://kevincusnir.com/)** · [English](https://kevincusnir.com/en/) · [Español](https://kevincusnir.com/es/) · [עברית](https://kevincusnir.com/he/) · [CV](https://github.com/LiriothTeltanion/CV)
 
-[![Live](https://img.shields.io/badge/live-open%20the%20portfolio-0e7490?logo=googlechrome&logoColor=white)](https://kevincusnir.com/en/)
-[![Repository size](https://img.shields.io/github/repo-size/LiriothTeltanion/KevinPortfolio?label=repo%20size&logo=github&color=7c3aed)](https://github.com/LiriothTeltanion/KevinPortfolio)
-[![Last commit](https://img.shields.io/github/last-commit/LiriothTeltanion/KevinPortfolio?logo=git&logoColor=white&color=ea580c)](https://github.com/LiriothTeltanion/KevinPortfolio/commits/main)
+I build multilingual apps and test them in the browser. Start with an illustrated Hebrew lesson, edit a beat in Nova DAW or walk through a house by the sea.
 
-![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
-![Three.js](https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white)
-![Languages](https://img.shields.io/badge/languages-EN%20%C2%B7%20ES%20%C2%B7%20HE-be185d?logo=googletranslate&logoColor=white)
-
-[English](https://kevincusnir.com/en/) · [Español](https://kevincusnir.com/) · [עברית](https://kevincusnir.com/he/) · [CV](https://github.com/LiriothTeltanion/CV) · [Linktree](https://linktr.ee/kevincusnir)
-
-**[All projects](https://kevincusnir.com/links/) · [Proyectos](https://kevincusnir.com/es/links/) · [כל הפרויקטים](https://kevincusnir.com/he/links/)**
-
-I started by repairing computers in Venezuela. Today I build multilingual applications in Israel and write tests for the places where their interfaces can mislead people.
-
-## At a glance
-
-| | |
-|---|---|
-| **What it is** | My portfolio site in English, Spanish and Hebrew, with project demos, CVs and a 3D tour. This repository holds its captures and browser checks. |
-| **Try it** | [Open the portfolio](https://kevincusnir.com/en/) · [3D tour](https://kevincusnir.com/media/islands/tour.html?lang=en) · [Fullstack2026](https://kevincusnir.com/fullstack2026) · [Interactive demos](https://kevincusnir.com/fullstack2026/demos) |
-| **My part** | Concept, content in three languages and the checks in this repository. I built the site with AI-assisted tooling. |
-| **Built with** | React, TypeScript and Three.js for the site. Playwright for the checks. |
-| **Checks** | One command visits the public site in three languages. It checks the project directory, text direction, project images, CV downloads, lesson links and the 3D tour. |
-| **Scope** | The site source is maintained separately. GitHub Actions runs the same public checks as the local command. |
-
-## See it in action
-
-<a href="https://kevincusnir.com/en/">
+<a href="https://kevincusnir.com/">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="proof/2026-12-27/portfolio-demo-still.jpg">
-    <img src="proof/2026-12-27/portfolio-demo.gif" width="100%" alt="Short tour of the English portfolio: the opening screen, the selected projects, the desktop software and the experience section">
+    <source media="(prefers-reduced-motion: reduce)" srcset="proof/2027-01-01/cover.jpg">
+    <img src="proof/2027-01-01/tour.gif" width="100%" alt="English portfolio tour showing Ivrit Sheli, the Nova DAW sequencer and project gallery, a seaside terrace in Casa Bat Yam 3D and the searchable project catalogue">
   </picture>
 </a>
 
-Recorded on the live site on 27 December 2026.
+[Static cover](proof/2027-01-01/cover.jpg) · [Project cards](proof/2027-01-01/cards.jpg) · [Mobile view](proof/2027-01-01/en-390.jpg) · [Browser checks](tests/portfolio.cjs)
 
-## One lesson, three languages
+## Inside the portfolio
 
-On the portfolio, choose **Ivrit Sheli** and follow the lesson link. The lesson opens with 12 illustrated Hebrew words and instructions in the language you selected. The adjacent source link goes to the [Ivrit Sheli repository](https://github.com/LiriothTeltanion/IvritSheli).
+I started by repairing computers in Venezuela. In Be’er Sheva, Israel, I now use **React**, **TypeScript** and **Three.js** to build the site. This repository holds the screenshots and the **Playwright** tests I run against the public deployment. I maintain the site source separately.
 
-[![English portfolio showing the Ivrit Sheli case study and the links to its lesson and source code](proof/2026-12-21/lesson-en-desktop.jpg)](https://kevincusnir.com/en/)
+The opening screen has seven choices. Six project previews offer short clips on demand. The seventh opens the 3D crystal controls. **Explore in 3D** launches a separate tour with six islands. Use the number keys **1–6** to switch topics.
 
-| Portfolio | Open the illustrated lesson directly |
+| Try it | What to look for |
 | --- | --- |
-| [English](https://kevincusnir.com/en/) | [At home and at work](https://ivrit-sheli.onrender.com/?collection=illustrated&volume=3&lang=en) |
-| [Español](https://kevincusnir.com/) | [En casa y en el trabajo](https://ivrit-sheli.onrender.com/?collection=illustrated&volume=3&lang=es) |
-| [עברית](https://kevincusnir.com/he/) | [בבית ובעבודה](https://ivrit-sheli.onrender.com/?collection=illustrated&volume=3&lang=he) |
+| [Ivrit Sheli](https://github.com/LiriothTeltanion/IvritSheli) | Select **Compare** and move the slider. The same lesson starts on the left in English and on the right in Hebrew. |
+| [Nova DAW](https://github.com/LiriothTeltanion/NovaDAW-Studio) | Choose **View project** to open the gallery. The first clip shows how to tune a kick drum. |
+| [Casa Bat Yam 3D](https://github.com/LiriothTeltanion/CasaBatYam3D) | Choose **Casa 3D**, then **Open demo**. On the terrace, switch between daylight, sunset and night. |
 
-<details>
-<summary><strong>Compare Spanish on desktop with Hebrew on a phone</strong></summary>
+### 🎞️ Gallery
 
-<p>
-  <a href="proof/2026-12-21/lesson-es-desktop.jpg"><img src="proof/2026-12-21/lesson-es-desktop.jpg" width="75%" alt="Spanish project summary and Ivrit Sheli lesson on the portfolio"></a>
-  <a href="proof/2026-12-21/lesson-he-mobile.jpg"><img src="proof/2026-12-21/lesson-he-mobile.jpg" width="21%" alt="Hebrew mobile portfolio with right-to-left navigation"></a>
-</p>
-
-Captured from the public portfolio on 21 December 2026 with reduced motion. Select either image to inspect it at full size.
-
-</details>
-
-### Six islands by keyboard
-
-Open the [3D tour in English](https://kevincusnir.com/media/islands/tour.html?lang=en), [Spanish](https://kevincusnir.com/media/islands/tour.html?lang=es) or [Hebrew](https://kevincusnir.com/media/islands/tour.html?lang=he). Press **1–6** to select a topic. Loading the tour separately keeps its 3D scene out of the initial portfolio view.
-
-[![The Hebrew island tour with the third topic selected using the keyboard](proof/2026-12-21/islands-he.jpg)](https://kevincusnir.com/media/islands/tour.html?lang=he)
-
-<details>
-<summary>Earlier portfolio views from 21 December 2026</summary>
-
-[![English portfolio with the Ivrit Sheli preview, a project switcher and the short reel](proof/2026-12-21/en-desktop.jpg)](https://kevincusnir.com/en/)
-
-<details>
-<summary><strong>See the layout switch sides in Hebrew and stack on a phone</strong></summary>
+These English screenshots come from the **1 January 2027** build. The silent loop above uses six desktop captures. Select any still to see it at full size.
 
 <p>
-  <a href="proof/2026-12-21/he-desktop.jpg"><img src="proof/2026-12-21/he-desktop.jpg" width="74%" alt="Hebrew desktop view with the introduction on the right and the preview on the left"></a>
-  <a href="proof/2026-12-21/es-mobile.jpg"><img src="proof/2026-12-21/es-mobile.jpg" width="22%" alt="Spanish mobile view with the reel and project tabs below the introduction"></a>
+  <a href="proof/2027-01-01/nova-daw.jpg"><img width="49%" src="proof/2027-01-01/nova-daw.jpg" alt="Nova DAW selected on the cover, with a step sequencer and piano roll"></a>
+  <a href="proof/2027-01-01/casa-bat-yam.jpg"><img width="49%" src="proof/2027-01-01/casa-bat-yam.jpg" alt="Casa 3D selected on the same cover, showing the terrace at sunset"></a>
 </p>
 
-All three views were captured from the live site on 21 December 2026. Open either image at full size to compare the reading order and navigation.
-</details>
+<details>
+<summary><strong>Browse the project catalogue and open a walkthrough</strong></summary>
+
+[![Applications with search, platform filters and the selected projects section](proof/2027-01-01/projects.jpg)](proof/2027-01-01/projects.jpg)
+
+[![Nova DAW and Casa Bat Yam cards with their demos, source links and walkthrough controls](proof/2027-01-01/cards.jpg)](proof/2027-01-01/cards.jpg)
+
+[![Nova DAW project details with the sequencer enlarged in the gallery](proof/2027-01-01/studio.jpg)](proof/2027-01-01/studio.jpg)
 
 </details>
 
 <details>
-<summary>Earlier English desktop layout · v21</summary>
+<summary><strong>Compare the cover and gallery on a 390 px phone</strong></summary>
 
-[![English portfolio at desktop width. The Ivrit Sheli preview shows a Hebrew practice session alongside the project selector.](proof/en1366.png)](https://kevincusnir.com/en/)
-
-</details>
-
-## Three things to try
-
-| Project | Try it on the live site | What I check |
-| --- | --- | --- |
-| [Ivrit Sheli](https://github.com/LiriothTeltanion/IvritSheli) | Switch between Spanish and Hebrew, then open the language practice preview. | Direction and reading order stay coherent when scripts change. |
-| [NovaFit](https://github.com/LiriothTeltanion/NovaFit) | Choose NovaFit and inspect the overview. | The selected language loads the correct chart. In the app, an unrecorded day and a measured zero have different meanings. |
-| PassKey | Select the vault workspace on a phone. | Project switching loads the right image without making the page wider than the device. The preview uses sample data. |
-
-<details>
-<summary><strong>Compare the Spanish and Hebrew mobile layouts</strong></summary>
-
-The navigation follows the reading direction. The embedded app keeps its own layout. These are captures of the v21 interface using demo data.
-
-<p>
-  <img src="proof/es393-novafit.png" width="43%" alt="Spanish mobile layout with the NovaFit chart selected and its tab focused.">
-  <img src="proof/he375-passkey.png" width="43%" alt="Right-to-left Hebrew layout with the PassKey workspace selected.">
+<p align="center">
+  <a href="proof/2027-01-01/en-390.jpg"><img width="41%" src="proof/2027-01-01/en-390.jpg" alt="English mobile cover with the seven choices wrapped into two rows above the Hebrew lesson"></a>
+  <a href="proof/2027-01-01/mobile-studio.jpg"><img width="41%" src="proof/2027-01-01/mobile-studio.jpg" alt="Mobile Nova DAW gallery with a clip, thumbnail controls and source link"></a>
 </p>
 
-[Open Spanish capture](proof/es393-novafit.png) · [Open Hebrew capture](proof/he375-passkey.png)
 </details>
 
-## Reproduce the browser checks
+### Twelve project cards
 
-```mermaid
-flowchart LR
-  T["npm test"] --> S["Public site<br/>English · Spanish · Hebrew"]
-  S --> A["Reading direction<br/>and page width"]
-  S --> B["Project images"]
-  S --> C["CV files against<br/>approved digests"]
-  S --> D["Lesson and<br/>repository links"]
-  S --> E["3D tour<br/>by keyboard"]
-  S --> F["Project directory<br/>and repository links"]
-```
+The [catalogue](https://kevincusnir.com/#proyectos) groups ten projects with public source and two local tools. Each card has its own walkthrough. The [Fullstack2026 course](https://kevincusnir.com/fullstack2026) has a dedicated study section with [interactive demos](https://kevincusnir.com/fullstack2026/demos).
 
-This repository contains the screenshots and a black-box test of the public deployment. The application source is maintained separately. Test suite v1.0.0 was checked against portfolio v21 on 2026-12-10.
+| Area | Source |
+| --- | --- |
+| Music and listening history | [Nova DAW](https://github.com/LiriothTeltanion/NovaDAW-Studio) · [Nova Music Lab](https://github.com/LiriothTeltanion/NovaMusicLab) · [Jetstream89](https://github.com/LiriothTeltanion/Jetstream89) |
+| Learning and teaching | [Ivrit Sheli](https://github.com/LiriothTeltanion/IvritSheli) · [Christopher Rodríguez](https://github.com/LiriothTeltanion/ChristopherRodriguezCVOnline) |
+| Interactive places and guides | [Casa Bat Yam 3D](https://github.com/LiriothTeltanion/CasaBatYam3D) · [Leonida Guide](https://github.com/LiriothTeltanion/LeonidaGuide) |
+| Personal tools | [NovaFit](https://github.com/LiriothTeltanion/NovaFit) · [PassKey](https://github.com/LiriothTeltanion/PassKey-Desktop) |
+| Coursework | [Fullstack2026](https://github.com/LiriothTeltanion/Fullstack2026) |
 
-With Node.js 22 or newer, npm, internet access and a Chromium-capable environment, run the following from the repository root.
+## 🌍 One lesson, three languages
 
-```sh
+The [homepage](https://kevincusnir.com/) opens in English. Each language has a direct route and a matching CV. **Try the lesson** opens the same 12 illustrated Hebrew words with instructions in the selected language.
+
+| Portfolio | Project directory | Lesson · Volume 3 | Island tour |
+| --- | --- | --- | --- |
+| [English](https://kevincusnir.com/en/) | [All projects](https://kevincusnir.com/links/) | [At home and at work](https://ivrit-sheli.onrender.com/?collection=illustrated&volume=3&lang=en) | [Explore in 3D](https://kevincusnir.com/media/islands/tour.html?lang=en) |
+| [Español](https://kevincusnir.com/es/) | [Proyectos](https://kevincusnir.com/es/links/) | [En casa y en el trabajo](https://ivrit-sheli.onrender.com/?collection=illustrated&volume=3&lang=es) | [Explorar en 3D](https://kevincusnir.com/media/islands/tour.html?lang=es) |
+| [עברית](https://kevincusnir.com/he/) | [כל הפרויקטים](https://kevincusnir.com/he/links/) | [בבית ובעבודה](https://ivrit-sheli.onrender.com/?collection=illustrated&volume=3&lang=he) | [סיור בתלת־ממד](https://kevincusnir.com/media/islands/tour.html?lang=he) |
+
+**En español** · Abre Ivrit Sheli, elige **Comparar** y mueve el control para ver cómo cambia el orden de lectura.
+
+<p dir="rtl" lang="he"><strong>בעברית</strong> · פתחו את עברית שלי, בחרו באפשרות <strong>השוואה</strong> והזיזו את המחוון כדי לראות איך סדר הקריאה משתנה.</p>
+
+## Run the browser checks
+
+Use Node.js 22 or newer, npm and an internet connection. Run these commands from the repository root.
+
+~~~sh
 npm ci
 npx playwright install chromium
 npm test
-```
-
-The Playwright script visits English at 1366 px, Spanish at 393 px and Hebrew at 375 px. For each page it checks the loading response, document language, text direction, four project choices and both project transitions. It waits for each image to decode, checks for horizontal overflow and reports uncaught page errors. It runs with reduced motion and blocks media playback and form submissions.
-
-The six transitions passed on the verification date. Changes to the live site can cause later runs to differ. Keyboard-only navigation, screen readers, visual fidelity and the 3D interaction still merit separate hands-on checks.
-
-### What the current check protects
-
-On 21 December 2026, these checks passed against the local preview and the public site (v30).
-
-A working download can still contain an outdated résumé. The test reads the English, Spanish, Hebrew and Spanish support PDFs and compares their SHA-256 digests with [the approved files](https://github.com/LiriothTeltanion/CV/tree/b0f8e8d2476e43be9e42e60935f5bfebbcc5bcc8/applications/pdf). The support document remains in Spanish on all three pages.
-
-For each language, the test also checks the visible lesson and repository links. It checks the exact host, volume, collection and language in the lesson URL without depending on the lesson server or GitHub being available during the run.
-
-The tour check opens the matching language, verifies reading direction and selects all six chapters by keyboard. It verifies that one chapter is active at a time and each has a different heading. It does not measure graphics performance.
-
-The project directory check follows each language's link and verifies the destination, reading direction and visible GitHub repository links. It checks Linktree by address so a third-party outage cannot block the test.
-
-When a résumé changes, review the approved public PDF first. Update only its entry in [the digest list](tests/cv-sha256.json) and link the reviewed revision in the change description.
-
-To check a separate portfolio preview already running at **http://localhost:3000**, use the optional local target.
-
-~~~sh
-npm test -- --local
 ~~~
 
-## What I learned
+[GitHub Actions](.github/workflows/quality.yml) runs the same suite. The browser uses reduced motion, blocks media playback and skips form submissions.
 
-- A download can work and still contain an old CV. The test compares each PDF with the approved file.
-- Hebrew support needs more than translated text. The test also checks the reading direction and looks for horizontal overflow.
-- A test should not depend on another server being awake. The lesson links are checked by address, language and collection.
+- Run `npm test -- --readme-only` to check the gallery files and required links offline.
+- Run `npm test -- --local` to check a separate preview already running at **http://localhost:3000**.
 
-## More work
+### What the tests catch
 
-[Fullstack2026](https://github.com/LiriothTeltanion/Fullstack2026) covers my full-stack coursework and engineering exercises. [NovaMusicLab](https://github.com/LiriothTeltanion/NovaMusicLab) explores listening history through data visualization. [My GitHub profile](https://github.com/LiriothTeltanion) links to the rest of my work.
+- **A preview that falls behind its label.** The test switches projects and waits for the selected image to decode. It checks the English and Hebrew lesson views, the comparison slider and the 3D option.
+- **A broken project link.** The suite checks the twelve cards, the ten public repositories and the separate course section. It follows each localized directory link and compares repository destinations across languages.
+- **A download that looks right but contains an old CV.** The suite checks the PDF header and compares all four downloads with [approved SHA-256 digests](tests/cv-sha256.json). When a CV changes, compare the file with the [reviewed exports](https://github.com/LiriothTeltanion/CV/tree/b0f8e8d2476e43be9e42e60935f5bfebbcc5bcc8/applications/pdf) before updating a digest.
+- **A language switch that loses context.** The test verifies the lesson collection, volume, language, reading direction and horizontal layout. It also selects all six tour chapters by keyboard.
+
+The suite checks outgoing links by address. It leaves playback quality, screen-reader behavior and WebGL performance for hands-on review.
+
+[GitHub profile](https://github.com/LiriothTeltanion) · [CV and applications](https://github.com/LiriothTeltanion/CV) · [Linktree](https://linktr.ee/kevincusnir)
 
 Built with AI-assisted tooling; I reviewed, tested and can explain every change.
 

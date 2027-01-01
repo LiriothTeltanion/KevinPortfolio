@@ -11,22 +11,60 @@ const publicOrigin = 'https://kevincusnir.com';
 const origin = process.argv.includes('--local')
   ? 'http://localhost:3000'
   : publicOrigin;
-// The portfolio defaults to Spanish, while the shared directory defaults to English.
+// A direct visit and the explicit English path both need to work.
 const directories = { en: '/links/', es: '/es/links/', he: '/he/links/' };
 const linktree = 'https://linktr.ee/kevincusnir';
 const cases = [
+  ['en', '/', 390, 'ltr'],
   ['en', '/en/', 1366, 'ltr'],
-  ['es', '/', 393, 'ltr'],
+  ['es', '/es/', 393, 'ltr'],
   ['he', '/he/', 375, 'rtl'],
 ];
+
+const github = 'https://github.com/LiriothTeltanion/';
+const sources = {
+  'nova-daw': 'NovaDAW-Studio',
+  'casa-bat-yam': 'CasaBatYam3D',
+  leonida: 'LeonidaGuide',
+  fullstack: 'Fullstack2026',
+  'nova-music': 'NovaMusicLab',
+  'ivrit-sheli': 'IvritSheli',
+  novafit: 'NovaFit',
+  christopher: 'ChristopherRodriguezCVOnline',
+  jetstream89: 'Jetstream89',
+  passkey: 'PassKey-Desktop',
+};
+const localProjects = ['nova-lights', 'nova-player'];
+const directoryRepos = [
+  ...Object.values(sources), 'KevinPortfolio', 'CV', 'bitpip-privacy', 'LiriothTeltanion',
+].map(name => github + name).sort();
 
 function verifyReadme() {
   const readme = readFileSync(join(__dirname, '..', 'README.md'), 'utf8');
   const links = [...readme.matchAll(/\[([^\]\n]+)\]\((https:\/\/[^)\s]+)\)/g)];
   const course = publicOrigin + '/fullstack2026';
-  for (const url of [linktree, course, course + '/demos', ...Object.values(directories).map(path => publicOrigin + path)]) {
+  const pages = [...cases.map(([, path]) => path), ...Object.values(directories)];
+  const expected = [
+    linktree, course, course + '/demos', ...pages.map(path => publicOrigin + path),
+    ...Object.values(sources).map(name => github + name),
+  ];
+  for (const url of expected) {
     assert.ok(links.some(([, label, href]) => label.trim() && href === url), 'Missing README link to ' + url);
   }
+  // Keep the reduced-motion image and the tour in the same edition.
+  const folder = 'proof/2027-01-01/';
+  const stills = ['cover', 'nova-daw', 'studio', 'casa-bat-yam', 'projects', 'cards', 'en-390', 'mobile-studio'];
+  for (const name of stills) {
+    const path = folder + name + '.jpg';
+    assert.ok(readme.includes(path), 'Missing still ' + path);
+    assert.equal(readFileSync(join(__dirname, '..', path)).readUInt16BE(0), 0xffd8, path);
+  }
+  assert.ok(readme.includes('media="(prefers-reduced-motion: reduce)" srcset="' + folder + 'cover.jpg"'));
+  assert.ok(readme.includes('src="' + folder + 'tour.gif"'));
+  const gif = readFileSync(join(__dirname, '..', folder, 'tour.gif'));
+  assert.equal(gif.subarray(0, 6).toString('ascii'), 'GIF89a');
+  assert.ok(gif.includes('NETSCAPE2.0') && gif.length < 2 * 1024 * 1024, 'Expected a light looping tour');
+  console.log('PASS README links, eight screenshots and reduced-motion fallback');
 }
 
 // A site can return 200 for an unknown URL by rendering its home page.
@@ -63,9 +101,7 @@ async function verifyDirectory(page, locale, direction) {
     assert.ok(await directory.locator(socialLink).count(), 'Missing Linktree link in the project directory');
     const urls = await repoLinks.evaluateAll(links => links.map(a => a.href.replace(/\/$/, '')));
     const repos = [...new Set(urls)].sort();
-    for (const name of ['KevinPortfolio', 'CV', 'IvritSheli']) {
-      assert.ok(repos.includes('https://github.com/LiriothTeltanion/' + name), 'Missing repository ' + name);
-    }
+    assert.deepEqual(repos, directoryRepos, 'Public project directory in ' + locale);
     assert.ok(await directory.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
       'The project directory overflows horizontally in ' + locale);
     assert.deepEqual(errors, []);
@@ -171,6 +207,110 @@ async function verifyTour(page, locale, direction) {
   }
 }
 
+async function verifyCatalogue(page, locale) {
+  const cards = page.locator('#proyectos article[data-project]');
+  const actual = await cards.evaluateAll(nodes => nodes.map(card => ({
+    id: card.dataset.project,
+    source: card.querySelector('a.project-code')?.getAttribute('href'),
+    demo: card.querySelector('a.project-live')?.getAttribute('href'),
+    gallery: card.querySelectorAll('figure .mg-thumb').length,
+  })));
+  assert.deepEqual(actual.map(item => item.id).sort(), [...Object.keys(sources), ...localProjects].sort());
+  for (const { id, source, demo, gallery } of actual) {
+    if (localProjects.includes(id)) {
+      assert.ok(!demo && !source, 'Unexpected public destination for ' + id);
+    } else {
+      assert.equal(source, github + sources[id], 'Wrong source for ' + id);
+    }
+    assert.ok(gallery > 0, 'Missing gallery for ' + id);
+  }
+  assert.equal(await page.locator('#proyectos .group-study article').getAttribute('data-project'), 'fullstack');
+  console.log('PASS', locale, 'twelve galleries, ten repositories and separate coursework');
+}
+
+// A radio can be checked before the new preview has loaded. Wait for the
+// selected image itself, including a successful decode.
+async function verifyImage(page, filename) {
+  const path = '/media/tours/live-27/' + filename + '.webp';
+  const image = page.locator('.cover-screen img.exposure-in[src="' + path + '"]');
+  await image.waitFor({ state: 'visible', timeout: 15000 });
+  const width = await image.evaluate(async img => {
+    await img.decode();
+    return img.naturalWidth;
+  });
+  assert.ok(width > 0 && (await image.getAttribute('alt'))?.trim(), 'Invalid preview ' + path);
+}
+
+async function verifyCover(page, locale, width) {
+  const photos = {
+    'ivrit-sheli': 'ivrit-sheli-0',
+    'nova-daw': 'nova-daw-0',
+    'casa-bat-yam': 'casa-bat-yam-0',
+    'nova-music': 'nova-music-0',
+    novafit: 'novafit-1',
+    passkey: 'passkey-0',
+  };
+  const controls = page.locator('.cover-keys input[type="radio"][name="cover-preview"]');
+  const options = [...Object.keys(photos), 'crystal'];
+  assert.deepEqual(await controls.evaluateAll(inputs => inputs.map(el => el.value)), options);
+  assert.ok(await controls.first().isChecked(), 'The illustrated lesson must open first');
+
+  // The Hebrew lesson has its own screenshot. Changing the preview should
+  // neither flip the rest of the page nor change the outgoing lesson language.
+  const initial = locale === 'he' ? 'ivrit-he' : photos['ivrit-sheli'];
+  await verifyImage(page, initial);
+  const toggle = page.locator('.cover-direction');
+  await toggle.click();
+  await verifyImage(page, locale === 'he' ? photos['ivrit-sheli'] : 'ivrit-he');
+  if (locale !== 'he') {
+    await toggle.click();
+    await verifyImage(page, photos['ivrit-sheli']);
+  }
+  const compare = page.locator('.cover-compare');
+  await compare.click();
+  const slider = page.locator('.lesson-comparison input[type="range"]');
+  assert.equal(await slider.inputValue(), '50');
+  assert.ok((await slider.getAttribute('aria-label'))?.trim());
+  await slider.press('ArrowRight');
+  assert.equal(await slider.inputValue(), '51');
+  await slider.press('Escape');
+  await verifyImage(page, photos['ivrit-sheli']);
+  assert.equal(await compare.getAttribute('aria-pressed'), 'false');
+  assert.ok(await compare.evaluate(el => document.activeElement === el), 'Escape must return focus');
+  await verifyCaseStudy(page, locale);
+
+  for (const [index, id] of options.entries()) {
+    const choice = controls.nth(index);
+    if (index) {
+      const input = page.locator('input[name="cover-preview"][value="' + id + '"]');
+      await page.locator('.cover-keys label').filter({ has: input }).click({ timeout: 10000 });
+    }
+    assert.ok(await choice.isChecked(), 'Preview not selected: ' + id);
+    assert.equal(await choice.getAttribute('aria-controls'), 'cover-display');
+    if (id === 'crystal') {
+      assert.equal(await page.locator('#studio-crystal-inspect').getAttribute('hidden'), null);
+      assert.equal(await page.locator('.cover-screen, .bench-play').count(), 0);
+    } else {
+      await verifyImage(page, photos[id]);
+      if (id === 'novafit') {
+        // All locales now use one dashboard image. Its description still
+        // needs to tell each reader that the visible numbers are examples.
+        const sample = { en: /sample data/i, es: /datos de ejemplo/i, he: /נתוני הדגמה/ };
+        const alt = await page.locator('.cover-screen img.exposure-in').getAttribute('alt');
+        assert.match(alt, sample[locale]);
+      }
+      assert.equal(await page.locator('a.case-source').getAttribute('href'), github + sources[id]);
+      const play = page.locator('button.bench-play');
+      assert.ok(await play.isVisible(), 'Expected a clip control for ' + id);
+      assert.equal(await play.getAttribute('aria-pressed'), 'false');
+      assert.equal(await page.locator('video.bench-video').count(), 0, 'A clip must wait for input');
+    }
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+      id + ' overflows horizontally at ' + width + ' px');
+  }
+  console.log('PASS', locale, width, 'RTL comparison, six clip controls and 3D selection');
+}
+
 async function verifyPage(browser, [locale, path, width, direction], checked) {
   const page = await browser.newPage({
     viewport: { width, height: 850 },
@@ -188,36 +328,17 @@ async function verifyPage(browser, [locale, path, width, direction], checked) {
   try {
     const response = await page.goto(origin + path, { waitUntil: 'domcontentloaded' });
     assert.equal(response.status(), 200);
-    assert.equal(new URL(page.url()).origin, origin);
+    const destination = new URL(page.url());
+    assert.equal(destination.origin, origin);
+    assert.equal(destination.pathname.replace(/\/$/, ''), path.replace(/\/$/, ''), 'Unexpected portfolio route');
     assert.equal((await page.locator('html').getAttribute('lang')).split('-')[0], locale);
     assert.equal(await page.locator('body').evaluate(el => getComputedStyle(el).direction), direction);
     await verifyCaseStudy(page, locale);
     await verifyResumes(page, locale, checked);
     await verifyTour(page, locale, direction);
     await page.waitForLoadState('load');
-    const tabs = page.locator('[name=cover-preview]');
-    await tabs.first().waitFor({ state: 'attached' });
-    assert.equal(await tabs.count(), 4);
-    const screen = page.locator('.cover-screen img.exposure-in');
-    await screen.evaluate(img => img.decode());
-    for (const project of ['novafit', 'passkey']) {
-      const choice = page.locator('[name="cover-preview"][value="' + project + '"]');
-      await page.locator('.cover-keys label').filter({ has: choice }).click({ timeout: 10000 });
-      // Avoid stale image reads when the tab transition and the network finish separately.
-      await page.waitForFunction(name => {
-        const img = document.querySelector('.cover-screen img.exposure-in');
-        return img && img.src.includes('/' + name + '/') && img.complete && img.naturalWidth > 0;
-      }, project, { timeout: 10000 });
-      const src = await screen.evaluate(async img => {
-        await img.decode();
-        return img.getAttribute('src');
-      });
-      assert.ok(await choice.isChecked());
-      if (project === 'novafit') assert.ok(src.includes('overview-' + locale + '-'));
-      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
-        'The document overflows horizontally at ' + width + ' px');
-      console.log('PASS', locale, direction, width, project, src);
-    }
+    await verifyCatalogue(page, locale);
+    await verifyCover(page, locale, width);
     assert.deepEqual(errors, []);
     return await verifyDirectory(page, locale, direction);
   } finally {
@@ -227,6 +348,7 @@ async function verifyPage(browser, [locale, path, width, direction], checked) {
 
 async function main() {
   verifyReadme();
+  if (process.argv.includes('--readme-only')) return;
   const browser = await chromium.launch({ headless: true, args: ['--mute-audio'] });
   try {
     const checked = new Set();
