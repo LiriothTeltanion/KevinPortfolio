@@ -44,6 +44,13 @@ I build multilingual apps and test them in the browser. Start with an illustrate
 
 ## Inside the portfolio
 
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/chapters/projects-still.svg">
+    <img src="assets/readme/chapters/projects.svg" width="100%" alt="Concept diagram of language, music, house, code, fitness and vault cards in a project directory.">
+  </picture>
+</p>
+
 I started by repairing computers in Venezuela. In Be’er Sheva, Israel, I now use **React**, **TypeScript** and **Three.js** to build the site. This repository holds the screenshots and the **Playwright** tests I run against the public deployment. I maintain the site source separately.
 
 The opening screen has seven choices. Six project previews offer short clips on demand. The seventh opens the 3D crystal controls. **Explore in 3D** launches a separate tour with six islands. Use the number keys **1–6** to switch topics.
@@ -132,6 +139,13 @@ The [catalogue](https://kevincusnir.com/#proyectos) groups ten projects with pub
 
 ## 🌍 One lesson, three languages
 
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/chapters/languages-still.svg">
+    <img src="assets/readme/chapters/languages.svg" width="100%" alt="English and Spanish flow left-to-right while Hebrew flows right-to-left; the greeting cards are schematic.">
+  </picture>
+</p>
+
 The [homepage](https://kevincusnir.com/) opens in English. Each language has a direct route and a matching CV. **Try the lesson** opens the same 12 illustrated Hebrew words with instructions in the selected language.
 
 | Portfolio | Project directory | Lesson · Volume 3 | Island tour |
@@ -159,6 +173,13 @@ Open the [3D tour in English](https://kevincusnir.com/media/islands/tour.html?la
 | [PassKey](https://github.com/LiriothTeltanion/PassKey-Desktop) | Select the vault workspace on a phone. | Project switching loads the right image without making the page wider than the device. The preview uses sample data. |
 
 ## Run the browser checks
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/chapters/quality-still.svg">
+    <img src="assets/readme/chapters/quality.svg" width="100%" alt="Illustrative Playwright checklist shows the categories actually described by the repository. Not a live build result.">
+  </picture>
+</p>
 
 ```mermaid
 flowchart LR
