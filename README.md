@@ -44,6 +44,15 @@ I build multilingual apps and test them in the browser. Start with an illustrate
 
 ## Inside the portfolio
 
+<p align="center"><sub>Refined mechanical illustration, V2.</sub></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/chapters/v2/projects-still.svg">
+    <img src="assets/readme/chapters/v2/projects.svg" width="100%" alt="Concept diagram of language, music, house, code, fitness and vault cards in a project directory. Refined dimensional V2 with a mechanical teaching animation; concept illustration.">
+  </picture>
+</p>
+<p align="center"><sub>Earlier V1 study, preserved.</sub></p>
+
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/chapters/projects-still.svg">
@@ -139,6 +148,15 @@ The [catalogue](https://kevincusnir.com/#proyectos) groups ten projects with pub
 
 ## 🌍 One lesson, three languages
 
+<p align="center"><sub>Refined mechanical illustration, V2.</sub></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/chapters/v2/languages-still.svg">
+    <img src="assets/readme/chapters/v2/languages.svg" width="100%" alt="English and Spanish flow left-to-right while Hebrew flows right-to-left; the greeting cards are schematic. Refined dimensional V2 with a mechanical teaching animation; concept illustration.">
+  </picture>
+</p>
+<p align="center"><sub>Earlier V1 study, preserved.</sub></p>
+
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/chapters/languages-still.svg">
@@ -173,6 +191,15 @@ Open the [3D tour in English](https://kevincusnir.com/media/islands/tour.html?la
 | [PassKey](https://github.com/LiriothTeltanion/PassKey-Desktop) | Select the vault workspace on a phone. | Project switching loads the right image without making the page wider than the device. The preview uses sample data. |
 
 ## Run the browser checks
+
+<p align="center"><sub>Refined mechanical illustration, V2.</sub></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/chapters/v2/quality-still.svg">
+    <img src="assets/readme/chapters/v2/quality.svg" width="100%" alt="Illustrative Playwright checklist shows the categories actually described by the repository. Not a live build result. Refined dimensional V2 with a mechanical teaching animation; concept illustration.">
+  </picture>
+</p>
+<p align="center"><sub>Earlier V1 study, preserved.</sub></p>
 
 <p align="center">
   <picture>
